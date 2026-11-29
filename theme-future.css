@@ -9,8 +9,8 @@
   --fx-tx:#173233;
   --fx-mu:#4f6b6d;
   --fx-grad:linear-gradient(135deg,#0f766e,#0e7490);
-  --fx-glass:rgba(255,255,255,.55);
-  --fx-glass-2:rgba(255,255,255,.62);
+  --fx-glass:rgba(255,255,255,.78);
+  --fx-glass-2:rgba(255,255,255,.82);
   --fx-glass-bd:rgba(255,255,255,.78);
   --fx-glass-hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.25);
   --fx-shadow:0 22px 48px -26px rgba(15,70,80,.38),0 2px 6px -2px rgba(15,70,80,.08);
@@ -22,7 +22,7 @@ body.fx-app button,body.fx-app input,body.fx-app textarea,body.fx-app select{fon
 .fx-sky{display:none!important}
 
 /* الشريط العلوي: نفس لون المنصة الأصلي لكن زجاجي */
-body.fx-app .top{background:linear-gradient(110deg,rgba(15,118,110,.86),rgba(21,94,117,.86))!important;backdrop-filter:var(--fx-blur);-webkit-backdrop-filter:var(--fx-blur);box-shadow:inset 0 -1px 0 rgba(255,255,255,.18),0 10px 30px -18px rgba(15,70,80,.6)!important}
+body.fx-app .top{background:linear-gradient(110deg,rgba(15,118,110,.96),rgba(21,94,117,.96))!important;backdrop-filter:var(--fx-blur);-webkit-backdrop-filter:var(--fx-blur);box-shadow:inset 0 -1px 0 rgba(255,255,255,.18),0 10px 30px -18px rgba(15,70,80,.6)!important}
 body.fx-app .top .brand{display:flex;align-items:center;gap:12px}
 body.fx-app .fx-orb{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff;flex:none}
 body.fx-app .fx-orb svg{animation:fxSpin 14s linear infinite}@keyframes fxSpin{to{transform:rotate(360deg)}}
@@ -33,10 +33,10 @@ body.fx-app .wrap{padding-bottom:150px!important}
 body.fx-app :is(.card,.section.card),body.fx-app #studentContextBar,body.fx-app #teacherContextBar{background:var(--fx-glass)!important;border:1px solid var(--fx-glass-bd)!important;border-radius:24px!important;box-shadow:var(--fx-glass-hi),var(--fx-shadow)!important;backdrop-filter:var(--fx-blur);-webkit-backdrop-filter:var(--fx-blur)}
 body.fx-app :is(.item,.stat,.visit-box,.lesson-detail,.qb-lesson-card,.class-card,.rg-card,.quick-stat,.material-card,.lesson-card-pro,.qb-unit-card,.teacher-lesson-builder,.qb-builder,.qb-type-editor,.teacher-bank-lesson-filter,.video-admin-form,.rec-card,.sp-rules,.lesson-empty,.qb-student-answer){background:var(--fx-glass-2)!important;border:1px solid var(--fx-glass-bd)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 22px -18px rgba(15,70,80,.35)!important}
 body.fx-app :is(.item,.stat,.class-card,.rg-card,.quick-stat,.lesson-card-pro,.qb-unit-card,.material-card){border-radius:18px!important;transition:transform .3s,box-shadow .3s,background .3s}
-body.fx-app :is(.item,.class-card,.rg-card,.lesson-card-pro,.qb-unit-card,.material-card):hover{transform:translateY(-2px);background:rgba(255,255,255,.75)!important;box-shadow:inset 0 1px 0 #fff,0 16px 30px -20px rgba(15,70,80,.45)!important}
+body.fx-app :is(.item,.class-card,.rg-card,.lesson-card-pro,.qb-unit-card,.material-card):hover{transform:translateY(-2px);background:rgba(255,255,255,.92)!important;box-shadow:inset 0 1px 0 #fff,0 16px 30px -20px rgba(15,70,80,.45)!important}
 /* بطاقتا أعلى صفحة الطالب: نُبقي تصميمهما الأصلي مع لمسة زجاج */
-body.fx-app .student-profile-card{background:linear-gradient(135deg,rgba(255,250,240,.72),rgba(237,249,246,.66) 48%,rgba(238,245,255,.66))!important}
-body.fx-app .card.lesson-progress{background:linear-gradient(135deg,rgba(15,118,110,.88),rgba(15,111,120,.84) 48%,rgba(21,94,117,.88))!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 44px -24px rgba(15,95,112,.6)!important}
+body.fx-app .student-profile-card{background:linear-gradient(135deg,rgba(255,250,240,.88),rgba(237,249,246,.84) 48%,rgba(238,245,255,.84))!important}
+body.fx-app .card.lesson-progress{background:linear-gradient(135deg,rgba(15,118,110,.95),rgba(15,111,120,.93) 48%,rgba(21,94,117,.95))!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 22px 44px -24px rgba(15,95,112,.6)!important}
 body.fx-app .lesson-progress:before{content:none!important}
 body.fx-app .section>h2:first-child{display:flex;align-items:center;gap:12px}
 body.fx-app .fx-hic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(var(--fx-a1),.12);color:#0f766e;flex:none}
@@ -50,13 +50,13 @@ body.fx-app .fx-split-top:not([hidden]),body.fx-app .fx-split-side:not([hidden])
 .fx-p:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
 /* أعلى: داخل الشريط العلوي */
 body.fx-app header.top{gap:14px}
-.fx-split-top{margin-inline:auto;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.18);max-width:min(860px,62vw);overflow-x:auto;scrollbar-width:none}
+.fx-split-top{margin-inline:auto;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.18);max-width:min(860px,62vw);overflow-x:auto;scrollbar-width:none}
 .fx-split-top::-webkit-scrollbar{display:none}
-.fx-split-top .fx-p{flex:none;height:36px;padding:0 14px;border-radius:999px;background:transparent;color:rgba(255,255,255,.82);font-size:13.5px}
+.fx-split-top .fx-p{flex:none;height:36px;padding:0 14px;border-radius:999px;background:transparent;color:#fff;font-size:13.5px}
 .fx-split-top .fx-p:hover{background:rgba(255,255,255,.14);color:#fff}
 .fx-split-top .fx-p.active{background:#fff;color:#0f5f59;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
 /* يمين: عمود أيقونات زجاجي */
-.fx-split-side{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:40;flex-direction:column;gap:6px;padding:8px;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 18px 44px -16px rgba(15,70,80,.45);max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none}
+.fx-split-side{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:40;flex-direction:column;gap:6px;padding:8px;border-radius:999px;background:rgba(255,255,255,.84);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 18px 44px -16px rgba(15,70,80,.45);max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none}
 .fx-split-side .fx-p{width:44px;height:44px;border-radius:50%;background:transparent;color:#3d5f61}
 .fx-split-side .fx-p .fx-lbl{display:none}
 .fx-split-side .fx-p:hover{background:rgba(15,118,110,.1);color:#0f766e;transform:scale(1.06)}
@@ -64,7 +64,7 @@ body.fx-app header.top{gap:14px}
 .fx-split-side .fx-p::after{content:attr(data-fx-label);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#173233;color:#fff;font-size:12.5px;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .fx-split-side .fx-p:hover::after,.fx-split-side .fx-p:focus-visible::after{opacity:1;transform:translate(0,-50%)}
 /* أسفل: شريط صغير عائم */
-.fx-split-bottom{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:40;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 18px 44px -16px rgba(15,70,80,.45);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.fx-split-bottom{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:40;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.84);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 18px 44px -16px rgba(15,70,80,.45);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 .fx-split-bottom::-webkit-scrollbar{display:none}
 .fx-split-bottom .fx-p{flex:none;height:42px;padding:0 16px;border-radius:999px;background:transparent;color:#3d5f61;font-size:13.5px}
 .fx-split-bottom .fx-p:hover{background:rgba(15,118,110,.1);color:#0f766e}
