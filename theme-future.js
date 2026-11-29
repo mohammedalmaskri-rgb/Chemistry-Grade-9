@@ -124,7 +124,7 @@
       var sky = document.createElement('div');
       sky.className = 'fx-sky';
       sky.setAttribute('aria-hidden', 'true');
-      sky.innerHTML = '<i></i><i></i><i></i><b></b>';
+      sky.innerHTML = '<i></i><i></i><i></i><i></i><b></b>';
       document.body.insertBefore(sky, document.body.firstChild);
     }
     syncMode();
