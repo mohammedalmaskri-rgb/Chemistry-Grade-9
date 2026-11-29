@@ -110,3 +110,15 @@ body.fx-app .profile-points.pb-hidden{display:none!important}
 .pb-card .pb-list li.me{background:linear-gradient(90deg,rgba(var(--fx-a1),.16),rgba(var(--fx-a2),.10))!important;box-shadow:inset 0 0 0 1px rgba(var(--fx-a1),.35)!important}
 .pb-card .pb-dots i{background:#14b8a6!important;box-shadow:0 0 10px rgba(20,184,166,.8)!important}
 .pb-card .pb-core small,.pb-card .pb-gap,.pb-card .pb-empty{color:var(--fx-mu)}
+
+/* «الحساب والإعدادات»: زر المظهر ينتقل داخل الحساب للمعلم والمشرف */
+body.fx-app[data-fx-role="teacher"] .fx-theme-btn,body.fx-app[data-fx-role="admin"] .fx-theme-btn{display:none!important}
+.fx-mode-card{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:6px 0 18px;padding:14px 16px;border-radius:16px;background:rgba(var(--fx-a1),.07);border:1px solid rgba(var(--fx-a1),.18)}
+.fx-mode-card b{display:block;font-weight:500}.fx-mode-card small{color:var(--fx-mu);font-size:12.5px}
+.fx-mode-seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:12px;background:rgba(23,50,51,.08)}
+.fx-mode-seg button{font:inherit;border:0;cursor:pointer;padding:7px 18px;border-radius:9px;background:transparent;color:inherit;font-size:13.5px;transition:background .25s,color .25s}
+.fx-mode-seg button[aria-pressed="true"]{background:var(--fx-grad);color:#fff;box-shadow:0 6px 16px -8px rgba(15,118,110,.8)}
+.fx-mode-seg button:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+html.fx-dark .fx-mode-card{background:rgba(var(--fx-a1),.08);border-color:rgba(var(--fx-a1),.2)}
+html.fx-dark .fx-mode-seg{background:rgba(255,255,255,.08)}
+html.fx-dark .fx-mode-seg button[aria-pressed="true"]{color:#04121a}

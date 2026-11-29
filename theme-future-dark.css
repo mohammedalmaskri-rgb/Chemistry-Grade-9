@@ -299,3 +299,4 @@ html.fx-dark .fx-hic{background:rgba(var(--fx-a1),.14);color:rgb(var(--fx-a1))}
 html.fx-dark body.fx-app .lesson-progress h3{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--fx-atx)!important}
 html.fx-dark body.fx-app span.rg-unit-n.rg-unit-n{background:rgba(255,255,255,.18)!important;color:#fff!important}
 html.fx-dark body.fx-app .badge{color:var(--fx-atx)!important}
+html.fx-dark body.fx-app .section > .section.fx-merged{background:none!important;border:0!important;border-top:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-left:0!important;padding-right:0!important}

@@ -94,9 +94,10 @@
     admin: { top: ['a-overview', 'a-students', 'a-grades', 'a-teachers'], side: ['a-behavior'], bottom: ['a-account'] }
   };
   // أقسام مخفية بطلب المعلم (الكود باقٍ، فقط الزر لا يظهر). «الدرجات» يغني عنها «سجل الدرجات».
-  var HIDDEN_SECS = ['t-grades', 't-videos', 's-videos'];
-  // الفيديوهات القديمة تُعرض داخل قسم الفيديوهات بدل زر مستقل
-  var MERGE = { 't-mt-videos': 't-videos' };
+  var HIDDEN_SECS = ['t-grades', 't-videos', 's-videos', 't-recovery'];
+  // أقسام تُعرض داخل قسم آخر بدل زر مستقل: الفيديوهات القديمة داخل الفيديوهات، واسترجاع حساب الطالب داخل الحساب
+  var MERGE = { 't-mt-videos': ['t-videos'], 't-account': ['t-recovery'] };
+  var LABELS = { 't-account': 'الحساب والإعدادات' };
   var VIEWS = [['studentView', 'studentNav', 'student'], ['teacherView', 'teacherNav', 'teacher'], ['adminView', 'adminNav', 'admin']];
   var mobileMq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
   var lastSig = '';
@@ -114,6 +115,7 @@
     if (side.parentNode !== document.body) document.body.appendChild(side);
     if (bottom.parentNode !== document.body) document.body.appendChild(bottom);
     if (!cur) { top.hidden = side.hidden = bottom.hidden = true; lastSig = ''; return; }
+    if (document.body.getAttribute('data-fx-role') !== cur[2]) document.body.setAttribute('data-fx-role', cur[2]);
     var nav = document.getElementById(cur[1]);
     var btns = nav ? [].slice.call(nav.querySelectorAll('button[data-sec]')) : [];
     var visible = btns.filter(function (b) { return HIDDEN_SECS.indexOf(b.dataset.sec) === -1 && b.style.display !== 'none' && !b.hidden && !b.classList.contains('hide'); });
@@ -132,7 +134,7 @@
       host.textContent = '';
       host.hidden = !items.length;
       items.forEach(function (real) {
-        var label = real.getAttribute('data-fx-label') || real.textContent.replace(LEAD, '').trim();
+        var label = LABELS[real.dataset.sec] || real.getAttribute('data-fx-label') || real.textContent.replace(LEAD, '').trim();
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'fx-p' + (real.classList.contains('active') ? ' active' : '');
@@ -143,8 +145,7 @@
         b.innerHTML = svg(MAP[real.dataset.sec] || 'spark', pair[0] === 'side' ? 20 : 18) + '<span class="fx-lbl"></span>';
         b.lastChild.textContent = label;
         b.addEventListener('click', function () {
-          var legacySec = MERGE[real.dataset.sec], legacy = legacySec && nav.querySelector('button[data-sec="' + legacySec + '"]');
-          if (legacy && legacy.style.display !== 'none') legacy.click();
+          (MERGE[real.dataset.sec] || []).forEach(function (sec) { var extra = nav.querySelector('button[data-sec="' + sec + '"]'); if (extra && extra.style.display !== 'none') extra.click(); });
           real.click();
           setTimeout(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 30);
         });
@@ -157,12 +158,28 @@
 
   function mergeVideos() {
     Object.keys(MERGE).forEach(function (mainId) {
-      var main = document.getElementById(mainId), old = document.getElementById(MERGE[mainId]);
-      if (!main || !old) return;
-      if (old.parentElement !== main) { main.appendChild(old); old.classList.add('fx-merged'); }
-      var btn = document.querySelector('.nav button[data-sec="' + MERGE[mainId] + '"]');
-      var off = !btn || btn.style.display === 'none';
-      if (off !== old.hasAttribute('data-fx-off')) { if (off) old.setAttribute('data-fx-off', ''); else old.removeAttribute('data-fx-off'); }
+      var main = document.getElementById(mainId);
+      if (!main) return;
+      MERGE[mainId].forEach(function (oldId) {
+        var old = document.getElementById(oldId);
+        if (!old) return;
+        if (old.parentElement !== main) { main.appendChild(old); old.classList.add('fx-merged'); }
+        var btn = document.querySelector('.nav button[data-sec="' + oldId + '"]');
+        var off = !btn || btn.style.display === 'none';
+        if (off !== old.hasAttribute('data-fx-off')) { if (off) old.setAttribute('data-fx-off', ''); else old.removeAttribute('data-fx-off'); }
+      });
+    });
+    // بطاقة «مظهر المنصة» داخل حساب المعلم وأمان حساب المشرف
+    ['t-account', 'a-account'].forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (!sec || sec.querySelector(':scope > .fx-mode-card')) return;
+      var card = document.createElement('div');
+      card.className = 'fx-mode-card';
+      card.innerHTML = '<div><b>مظهر المنصة</b><small>يُحفظ الاختيار على هذا الجهاز</small></div><div class="fx-mode-seg" role="group" aria-label="مظهر المنصة"><button type="button" data-fx-mode="light">فاتح</button><button type="button" data-fx-mode="dark">داكن</button></div>';
+      card.addEventListener('click', function (e) { var b = e.target.closest('[data-fx-mode]'); if (b) setTheme(b.getAttribute('data-fx-mode') === 'dark'); });
+      var h = sec.querySelector(':scope > h2');
+      sec.insertBefore(card, h ? h.nextSibling : sec.firstChild);
+      applyTheme(document.documentElement.classList.contains('fx-dark'));
     });
   }
   var MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>';
@@ -171,6 +188,11 @@
     document.documentElement.classList.toggle('fx-dark', dark);
     var b = document.querySelector('.fx-theme-btn');
     if (b) { b.innerHTML = themeIcon(dark); var l = dark ? 'الوضع الفاتح' : 'الوضع الداكن'; b.setAttribute('aria-label', l); b.title = l; b.setAttribute('aria-pressed', String(dark)); }
+    document.querySelectorAll('[data-fx-mode]').forEach(function (m) { m.setAttribute('aria-pressed', String((m.getAttribute('data-fx-mode') === 'dark') === dark)); });
+  }
+  function setTheme(dark) {
+    try { localStorage.setItem('rawafidTheme', dark ? 'dark' : 'light'); } catch (e) {}
+    applyTheme(dark);
   }
   function ensureThemeBtn() {
     var header = document.querySelector('header.top');
@@ -178,11 +200,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'fx-theme-btn';
-    b.addEventListener('click', function () {
-      var dark = !document.documentElement.classList.contains('fx-dark');
-      try { localStorage.setItem('rawafidTheme', dark ? 'dark' : 'light'); } catch (e) {}
-      applyTheme(dark);
-    });
+    b.addEventListener('click', function () { setTheme(!document.documentElement.classList.contains('fx-dark')); });
     header.insertBefore(b, document.getElementById('logoutBtn'));
     applyTheme(document.documentElement.classList.contains('fx-dark'));
   }
