@@ -143,3 +143,8 @@ body.fx-app .wrap{padding-bottom:120px!important}
   body.fx-app :is(#teacherStats,#adminStats){grid-template-columns:1fr 1fr!important;gap:10px!important}
   body.fx-app :is(#teacherStats,#adminStats) .stat{padding:14px!important}
 }
+
+/* الافتتاحية في القسم الأول فقط */
+body.fx-app[data-fx-home="0"] #studentView > :is(.grid,#pointsBoard),
+body.fx-app[data-fx-home="0"] #teacherView > :is(.today-card,#teacherStats),
+body.fx-app[data-fx-home="0"] #adminView > .card:first-child{display:none!important}

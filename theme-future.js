@@ -98,6 +98,7 @@
   // أقسام تُعرض داخل قسم آخر بدل زر مستقل: الفيديوهات القديمة داخل الفيديوهات، واسترجاع حساب الطالب داخل الحساب
   var MERGE = { 't-mt-videos': ['t-videos'], 't-account': ['t-recovery'] };
   var LABELS = { 't-account': 'الحساب والإعدادات' };
+  var HOME = { student: 's-ann', teacher: 't-progress', admin: 'a-overview' };
   var VIEWS = [['studentView', 'studentNav', 'student'], ['teacherView', 'teacherNav', 'teacher'], ['adminView', 'adminNav', 'admin']];
   var mobileMq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
   var lastSig = '';
@@ -117,6 +118,10 @@
     if (!cur) { top.hidden = side.hidden = bottom.hidden = true; lastSig = ''; return; }
     if (document.body.getAttribute('data-fx-role') !== cur[2]) document.body.setAttribute('data-fx-role', cur[2]);
     var nav = document.getElementById(cur[1]);
+    // الافتتاحية (الترحيب والأرقام) تظهر في القسم الأول فقط؛ بقية الأقسام تبدأ من الأعلى مباشرة
+    var activeBtn = nav && nav.querySelector('button[data-sec].active');
+    var home = activeBtn ? (HOME[cur[2]] === activeBtn.dataset.sec ? '1' : '0') : '1';
+    if (document.body.getAttribute('data-fx-home') !== home) document.body.setAttribute('data-fx-home', home);
     var btns = nav ? [].slice.call(nav.querySelectorAll('button[data-sec]')) : [];
     var visible = btns.filter(function (b) { return HIDDEN_SECS.indexOf(b.dataset.sec) === -1 && b.style.display !== 'none' && !b.hidden && !b.classList.contains('hide'); });
     var g = GROUPS[cur[2]], mobile = mobileMq.matches;
