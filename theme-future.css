@@ -130,3 +130,16 @@ body.fx-app .wrap{padding-bottom:120px!important}
   body.fx-app header.top{flex-wrap:wrap;row-gap:10px}
   .fx-split-top{order:3;flex-basis:auto;max-width:100%;margin:0 auto;justify-content:center;flex-wrap:wrap;overflow:visible;border-radius:24px}
 }
+/* الجوال: شريط علوي مضغوط (سطر للاسم والأزرار + سطر للتبويبات)، والإحصائيات عمودين */
+@media (max-width:760px){
+  body.fx-app header.top{padding:8px 12px!important;row-gap:8px;column-gap:8px;flex-wrap:wrap;align-items:center}
+  body.fx-app header.top > div:first-child{flex:1;min-width:0}
+  body.fx-app header.top .brand{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;min-width:0}
+  body.fx-app header.top .sub{display:none!important}
+  body.fx-app .fx-orb{width:30px;height:30px}
+  body.fx-app #logoutBtn{padding:7px 12px!important;font-size:13px!important;flex:none}
+  body.fx-app .fx-theme-btn{width:34px;height:34px}
+  .fx-split-top{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 14px,#000 calc(100% - 14px),transparent 100%)}
+  body.fx-app :is(#teacherStats,#adminStats){grid-template-columns:1fr 1fr!important;gap:10px!important}
+  body.fx-app :is(#teacherStats,#adminStats) .stat{padding:14px!important}
+}
