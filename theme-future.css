@@ -183,3 +183,12 @@ body.fx-app[data-fx-home="0"] #adminView > .card:first-child{display:none!import
 @media (prefers-reduced-motion:reduce){.fx-drawer,.fx-scrim{transition:none!important}}
 /* رسائل التعليمات بنفس أزرق صفحة الدخول */
 html:not(.fx-dark) body.fx-app .msg.ok{background:#e6f2fe!important;color:#0b4f9e!important;border:1px solid #c6e0fb!important}
+/* شاشة حل أسئلة البنك: خلفية معتمة (لا تظهر الصفحة من خلفها) بألوان صفحة الدخول في الوضعين */
+html body.fx-app .qb-challenge-overlay{z-index:120!important;background:radial-gradient(circle at 80% 10%,#16508f 0,#0a2a63 40%,#061630 100%)!important;color:#fff!important}
+html body.fx-app .qb-progress-fill-dark{background:linear-gradient(90deg,#22d3ee,#098bf5)!important}
+html body.fx-app .qb-submit-dark{background:linear-gradient(90deg,#098bf5,#22b8e6)!important;color:#fff!important}
+html body.fx-app .qb-answer-option.selected{background:rgba(9,139,245,.35)!important;border-color:#22d3ee!important}
+html body.fx-app .qb-answer-option:hover{border-color:rgba(34,211,238,.5)!important}
+html body.fx-app .qb-answer-option input{accent-color:#22d3ee}
+html body.fx-app .qb-result-score{color:#22d3ee!important}
+html body.fx-app .qb-result-btn{color:#0a2a63!important}

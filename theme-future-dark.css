@@ -127,10 +127,8 @@ html.fx-dark .fx-app .qb-lesson-card{border-color:var(--fx-bd)!important;backgro
 html.fx-dark .fx-app .qb-lesson-card:hover{border-color:rgba(var(--fx-a1),0.60)!important}
 html.fx-dark .fx-app .qb-lesson-name{color:var(--fx-atx)!important}
 html.fx-dark .fx-app .qb-lesson-meta{color:var(--fx-mu)!important}
-html.fx-dark .fx-app .qb-challenge-overlay{background:linear-gradient(135deg,rgba(var(--fx-a1),.16),rgba(var(--fx-a2),.12))!important}
 html.fx-dark .fx-app .qb-challenge-progress{color:var(--fx-atx)!important}
 html.fx-dark .fx-app .qb-progress-track-dark{background:var(--fx-sf)!important}
-html.fx-dark .fx-app .qb-progress-fill-dark{background:linear-gradient(135deg,rgba(var(--fx-a1),.16),rgba(var(--fx-a2),.12))!important}
 html.fx-dark .fx-app .qb-question-card{background:linear-gradient(135deg,rgba(var(--fx-a1),.16),rgba(var(--fx-a2),.12))!important;border-color:var(--fx-bd)!important}
 html.fx-dark .fx-app .qb-q-kicker{color:var(--fx-atx)!important}
 html.fx-dark .fx-app .qb-q-text{color:var(--fx-atx)!important}
@@ -139,7 +137,6 @@ html.fx-dark .fx-app .qb-answer-option{border-color:var(--fx-bd)!important}
 html.fx-dark .fx-app .qb-answer-option:hover{background:var(--fx-sf)!important;border-color:rgba(var(--fx-a1),0.60)!important}
 html.fx-dark .fx-app .qb-answer-option.selected{background:rgba(var(--fx-a1),0.22)!important;border-color:rgba(var(--fx-a1),0.60)!important}
 html.fx-dark .fx-app .qb-match-row-dark select{background:var(--fx-sf)!important;color:var(--fx-atx)!important}
-html.fx-dark .fx-app .qb-submit-dark{background:linear-gradient(135deg,rgba(var(--fx-a1),.16),rgba(var(--fx-a2),.12))!important}
 html.fx-dark .fx-app .qb-msg-ok{color:rgba(174,244,199,1.00)!important}
 html.fx-dark .fx-app .qb-msg-err{color:rgba(248,170,170,1.00)!important}
 html.fx-dark .fx-app .qb-exit{border-color:var(--fx-bd)!important;background:var(--fx-sf)!important}
