@@ -159,6 +159,7 @@
       var act = host.querySelector('.fx-p.active');
       if (act && host.scrollWidth > host.clientWidth) act.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     });
+    buildDrawer(visible, g, nav);
   }
 
   function mergeVideos() {
@@ -208,6 +209,83 @@
     b.addEventListener('click', function () { setTheme(!document.documentElement.classList.contains('fx-dark')); });
     header.insertBefore(b, document.getElementById('logoutBtn'));
     applyTheme(document.documentElement.classList.contains('fx-dark'));
+  }
+
+  // ===== قائمة الجوال (☰): كل الأقسام في لوحة جانبية بدل التبويبات والشريط السفلي =====
+  var GROUP_TITLES = { top: 'الأقسام الرئيسية', side: 'المتابعة', bottom: 'التواصل والحساب' };
+  function ensureDrawer() {
+    var header = document.querySelector('header.top');
+    var btn = document.querySelector('.fx-menu-btn');
+    if (header && !btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fx-menu-btn';
+      btn.setAttribute('aria-label', 'كل الأقسام');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', 'fxDrawer');
+      btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+      btn.addEventListener('click', function () { openDrawer(true); });
+      header.insertBefore(btn, header.firstChild);
+    }
+    var d = document.getElementById('fxDrawer');
+    if (!d) {
+      var scrim = document.createElement('div');
+      scrim.className = 'fx-scrim';
+      scrim.addEventListener('click', function () { openDrawer(false); });
+      d = document.createElement('aside');
+      d.id = 'fxDrawer';
+      d.className = 'fx-drawer';
+      d.setAttribute('role', 'dialog');
+      d.setAttribute('aria-modal', 'true');
+      d.setAttribute('aria-label', 'كل الأقسام');
+      d.innerHTML = '<div class="fx-drawer-h"><b>الأقسام</b><button type="button" class="fx-drawer-x" aria-label="إغلاق"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="fx-drawer-body"></div>';
+      d.querySelector('.fx-drawer-x').addEventListener('click', function () { openDrawer(false); });
+      document.body.appendChild(scrim);
+      document.body.appendChild(d);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('fx-drawer-open')) openDrawer(false); });
+    }
+    return d;
+  }
+  function openDrawer(on) {
+    document.body.classList.toggle('fx-drawer-open', on);
+    var btn = document.querySelector('.fx-menu-btn');
+    if (btn) btn.setAttribute('aria-expanded', String(on));
+    if (on) { var a = document.querySelector('#fxDrawer .fx-d.active') || document.querySelector('#fxDrawer .fx-d'); if (a) a.focus(); }
+    else if (btn && btn.offsetParent) btn.focus();
+  }
+  function buildDrawer(visible, g, nav) {
+    var d = ensureDrawer(), body = d.querySelector('.fx-drawer-body');
+    body.textContent = '';
+    ['top', 'side', 'bottom'].forEach(function (key) {
+      var items = visible.filter(function (b) {
+        var where = g.top.indexOf(b.dataset.sec) > -1 ? 'top' : g.side.indexOf(b.dataset.sec) > -1 ? 'side' : 'bottom';
+        return where === key;
+      });
+      if (!items.length) return;
+      var sec = document.createElement('div');
+      sec.className = 'fx-d-group';
+      var h = document.createElement('div');
+      h.className = 'fx-d-title';
+      h.textContent = GROUP_TITLES[key];
+      sec.appendChild(h);
+      items.forEach(function (real) {
+        var label = LABELS[real.dataset.sec] || real.getAttribute('data-fx-label') || real.textContent.replace(LEAD, '').trim();
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'fx-d' + (real.classList.contains('active') ? ' active' : '');
+        if (real.classList.contains('active')) b.setAttribute('aria-current', 'page');
+        b.innerHTML = svg(MAP[real.dataset.sec] || 'spark', 20) + '<span></span>';
+        b.lastChild.textContent = label;
+        b.addEventListener('click', function () {
+          (MERGE[real.dataset.sec] || []).forEach(function (x) { var extra = nav.querySelector('button[data-sec="' + x + '"]'); if (extra && extra.style.display !== 'none') extra.click(); });
+          real.click();
+          openDrawer(false);
+          setTimeout(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 30);
+        });
+        sec.appendChild(b);
+      });
+      body.appendChild(sec);
+    });
   }
   var busy = false, queued = false;
   function run() {

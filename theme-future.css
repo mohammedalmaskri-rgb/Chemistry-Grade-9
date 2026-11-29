@@ -148,3 +148,36 @@ body.fx-app .wrap{padding-bottom:120px!important}
 body.fx-app[data-fx-home="0"] #studentView > :is(.grid,#pointsBoard),
 body.fx-app[data-fx-home="0"] #teacherView > :is(.today-card,#teacherStats),
 body.fx-app[data-fx-home="0"] #adminView > .card:first-child{display:none!important}
+
+/* الجوال: زر ☰ يفتح لوحة فيها كل الأقسام بدل التبويبات والشريط السفلي */
+.fx-menu-btn,.fx-drawer,.fx-scrim{display:none}
+@media (max-width:760px){
+  body.fx-app .fx-menu-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;border:0;cursor:pointer;flex:none;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+  body.fx-app .fx-menu-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  body.fx-app .fx-split-top,body.fx-app .fx-split-bottom,body.fx-app .fx-split-side{display:none!important}
+  body.fx-app .wrap{padding-bottom:40px!important}
+  body.fx-app .fx-scrim{display:block;position:fixed;inset:0;z-index:90;background:rgba(10,20,25,.45);opacity:0;pointer-events:none;transition:opacity .3s}
+  body.fx-app .fx-drawer{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;right:0;z-index:91;width:min(320px,86vw);background:#fff;color:#173233;box-shadow:-20px 0 50px -20px rgba(0,0,0,.45);transform:translateX(100%);transition:transform .38s cubic-bezier(.2,.8,.2,1);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  body.fx-app.fx-drawer-open .fx-drawer{transform:none}
+  body.fx-app.fx-drawer-open .fx-scrim{opacity:1;pointer-events:auto}
+  .fx-drawer-h{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}
+  .fx-drawer-h b{font-size:17px;font-weight:600}
+  .fx-drawer-x{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:rgba(23,50,51,.06);color:inherit;cursor:pointer}
+  .fx-drawer-body{flex:1;overflow-y:auto;padding:4px 12px 18px;display:flex;flex-direction:column;gap:14px}
+  .fx-d-title{font-size:12px;color:#5b7577;padding:0 8px 4px;letter-spacing:.3px}
+  .fx-d-group{display:flex;flex-direction:column;gap:2px}
+  .fx-d{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;border-radius:14px;background:transparent;color:inherit;font:inherit;font-size:15px;text-align:right;cursor:pointer;transition:background .2s}
+  .fx-d .fx-ic{color:#0f766e;flex:none}
+  .fx-d:hover{background:rgba(15,118,110,.08)}
+  .fx-d.active{background:linear-gradient(135deg,#0f766e,#0e7490);color:#fff}
+  .fx-d.active .fx-ic{color:#fff}
+  .fx-d:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+  html.fx-dark .fx-drawer{background:#0f1a1f;color:#e9edf8}
+  html.fx-dark .fx-drawer-x{background:rgba(255,255,255,.08)}
+  html.fx-dark .fx-d-title{color:#9fb0c4}
+  html.fx-dark .fx-d .fx-ic{color:#5eead4}
+  html.fx-dark .fx-d:hover{background:rgba(255,255,255,.06)}
+  html.fx-dark .fx-d.active{background:linear-gradient(135deg,#2dd4bf,#64beff);color:#04121a}
+  html.fx-dark .fx-d.active .fx-ic{color:#04121a}
+}
+@media (prefers-reduced-motion:reduce){.fx-drawer,.fx-scrim{transition:none!important}}
