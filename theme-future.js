@@ -94,7 +94,9 @@
     admin: { top: ['a-overview', 'a-students', 'a-grades', 'a-teachers'], side: ['a-behavior'], bottom: ['a-account'] }
   };
   // أقسام مخفية بطلب المعلم (الكود باقٍ، فقط الزر لا يظهر). «الدرجات» يغني عنها «سجل الدرجات».
-  var HIDDEN_SECS = ['t-grades'];
+  var HIDDEN_SECS = ['t-grades', 't-videos', 's-videos'];
+  // الفيديوهات القديمة تُعرض داخل قسم الفيديوهات بدل زر مستقل
+  var MERGE = { 't-mt-videos': 't-videos' };
   var VIEWS = [['studentView', 'studentNav', 'student'], ['teacherView', 'teacherNav', 'teacher'], ['adminView', 'adminNav', 'admin']];
   var mobileMq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
   var lastSig = '';
@@ -141,6 +143,8 @@
         b.innerHTML = svg(MAP[real.dataset.sec] || 'spark', pair[0] === 'side' ? 20 : 18) + '<span class="fx-lbl"></span>';
         b.lastChild.textContent = label;
         b.addEventListener('click', function () {
+          var legacySec = MERGE[real.dataset.sec], legacy = legacySec && nav.querySelector('button[data-sec="' + legacySec + '"]');
+          if (legacy && legacy.style.display !== 'none') legacy.click();
           real.click();
           setTimeout(function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }, 30);
         });
@@ -149,6 +153,38 @@
       var act = host.querySelector('.fx-p.active');
       if (act && host.scrollWidth > host.clientWidth) act.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
     });
+  }
+
+  function mergeVideos() {
+    Object.keys(MERGE).forEach(function (mainId) {
+      var main = document.getElementById(mainId), old = document.getElementById(MERGE[mainId]);
+      if (!main || !old) return;
+      if (old.parentElement !== main) { main.appendChild(old); old.classList.add('fx-merged'); }
+      var btn = document.querySelector('.nav button[data-sec="' + MERGE[mainId] + '"]');
+      var off = !btn || btn.style.display === 'none';
+      if (off !== old.hasAttribute('data-fx-off')) { if (off) old.setAttribute('data-fx-off', ''); else old.removeAttribute('data-fx-off'); }
+    });
+  }
+  var MOON = '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>';
+  function themeIcon(dark) { return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (dark ? SUN : MOON) + '</svg>'; }
+  function applyTheme(dark) {
+    document.documentElement.classList.toggle('fx-dark', dark);
+    var b = document.querySelector('.fx-theme-btn');
+    if (b) { b.innerHTML = themeIcon(dark); var l = dark ? 'الوضع الفاتح' : 'الوضع الداكن'; b.setAttribute('aria-label', l); b.title = l; b.setAttribute('aria-pressed', String(dark)); }
+  }
+  function ensureThemeBtn() {
+    var header = document.querySelector('header.top');
+    if (!header || header.querySelector('.fx-theme-btn')) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'fx-theme-btn';
+    b.addEventListener('click', function () {
+      var dark = !document.documentElement.classList.contains('fx-dark');
+      try { localStorage.setItem('rawafidTheme', dark ? 'dark' : 'light'); } catch (e) {}
+      applyTheme(dark);
+    });
+    header.insertBefore(b, document.getElementById('logoutBtn'));
+    applyTheme(document.documentElement.classList.contains('fx-dark'));
   }
   var busy = false, queued = false;
   function run() {
@@ -160,6 +196,8 @@
       document.querySelectorAll('#studentView .section[id], #teacherView .section[id], #adminView .section[id]').forEach(decorateHeading);
       document.querySelectorAll('#studentView .btn, #teacherView .btn, #adminView .btn, #studentView .badge, #teacherView .badge, #adminView .badge, #studentView h3, #teacherView h3, #adminView h3, .student-profile-card .profile-kicker, .lesson-progress .badge').forEach(stripLead);
       decorateBrand();
+      mergeVideos();
+      ensureThemeBtn();
       syncSplit();
       document.querySelectorAll('#studentContextBar b, #teacherContextBar b, .profile-points, .today-card h2, .lessons-kicker, .lesson-progress h3').forEach(stripLead);
       var w = document.getElementById('studentWelcome');
@@ -185,6 +223,7 @@
       nav.scrollBy({ left: (r.left + r.width / 2) - (n.left + n.width / 2), behavior: 'smooth' });
     }
   }
+  try { if (localStorage.getItem('rawafidTheme') === 'dark') document.documentElement.classList.add('fx-dark'); } catch (e) {}
   function boot() {
     if (!document.querySelector('.fx-sky')) {
       var sky = document.createElement('div');

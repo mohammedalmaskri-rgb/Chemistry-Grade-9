@@ -19,7 +19,16 @@
 }
 body.fx-app{font-family:var(--fx-font)!important}
 body.fx-app button,body.fx-app input,body.fx-app textarea,body.fx-app select{font-family:var(--fx-font)!important}
-.fx-sky{display:none!important}
+html:not(.fx-dark) .fx-sky{display:none!important}
+/* زر تبديل الوضع الفاتح/الداكن */
+.fx-theme-btn{display:none}
+body.fx-app .fx-theme-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);transition:background .25s,transform .25s;flex:none}
+body.fx-app .fx-theme-btn:hover{background:rgba(255,255,255,.26);transform:rotate(-12deg)}
+body.fx-app .fx-theme-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* الفيديوهات القديمة داخل قسم الفيديوهات */
+body.fx-app .section > .section.fx-merged{display:block!important;margin-top:28px;padding-top:20px;border-top:1px solid rgba(23,50,51,.12);background:none!important;border-radius:0!important;box-shadow:none!important;border-left:0!important;border-right:0!important;border-bottom:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;animation:none!important;padding-left:0!important;padding-right:0!important}
+body.fx-app .section > .section.fx-merged[data-fx-off]{display:none!important}
+html.fx-dark body.fx-app .section > .section.fx-merged{border-top-color:rgba(255,255,255,.12)}
 
 /* الشريط العلوي: نفس لون المنصة الأصلي لكن زجاجي */
 body.fx-app .top{background:linear-gradient(110deg,rgba(15,118,110,.96),rgba(21,94,117,.96))!important;backdrop-filter:var(--fx-blur);-webkit-backdrop-filter:var(--fx-blur);box-shadow:inset 0 -1px 0 rgba(255,255,255,.18),0 10px 30px -18px rgba(15,70,80,.6)!important}
