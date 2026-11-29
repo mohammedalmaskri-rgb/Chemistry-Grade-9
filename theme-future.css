@@ -122,3 +122,11 @@ body.fx-app[data-fx-role="teacher"] .fx-theme-btn,body.fx-app[data-fx-role="admi
 html.fx-dark .fx-mode-card{background:rgba(var(--fx-a1),.08);border-color:rgba(var(--fx-a1),.2)}
 html.fx-dark .fx-mode-seg{background:rgba(255,255,255,.08)}
 html.fx-dark .fx-mode-seg button[aria-pressed="true"]{color:#04121a}
+/* إصلاح التراكب: الشريطان الجانبي والسفلي صلبان (لا يظهر المحتوى من خلفهما)، والتبويبات في سطر خاص على الآيباد */
+.fx-split-side,.fx-split-bottom{background:rgba(255,255,255,.97)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 0 0 1px rgba(15,70,80,.08),0 14px 34px -12px rgba(15,70,80,.4)!important}
+html.fx-dark .fx-split-side,html.fx-dark .fx-split-bottom{background:#0f1a1f!important;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px -12px rgba(0,0,0,.8)!important}
+body.fx-app .wrap{padding-bottom:120px!important}
+@media (min-width:761px){
+  body.fx-app header.top{flex-wrap:wrap;row-gap:10px}
+  .fx-split-top{order:3;flex-basis:auto;max-width:100%;margin:0 auto;justify-content:center;flex-wrap:wrap;overflow:visible;border-radius:24px}
+}
