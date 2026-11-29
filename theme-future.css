@@ -41,25 +41,42 @@ body.fx-app .lesson-progress:before{content:none!important}
 body.fx-app .section>h2:first-child{display:flex;align-items:center;gap:12px}
 body.fx-app .fx-hic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(var(--fx-a1),.12);color:#0f766e;flex:none}
 
-/* شريط الأقسام العائم */
-body.fx-app .nav{position:fixed!important;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:40;display:flex!important;flex-wrap:nowrap!important;gap:4px!important;margin:0!important;padding:7px!important;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 18px 44px -16px rgba(15,70,80,.45);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
-body.fx-app .nav::-webkit-scrollbar{display:none}
-body.fx-app .nav button{flex:none;display:flex;align-items:center;gap:0;height:46px;padding:0 13px!important;border:0!important;border-radius:999px!important;background:transparent!important;color:#3d5f61!important;font-weight:400!important;white-space:nowrap;position:relative;transition:background .35s,color .3s,gap .35s,transform .25s}
-body.fx-app .nav button .fx-ic{flex:none}
-body.fx-app .nav button .fx-lbl{max-width:0;overflow:hidden;opacity:0;transition:max-width .4s cubic-bezier(.2,.8,.2,1),opacity .3s;font-size:14px}
-body.fx-app .nav button:hover{color:#0f766e!important;transform:translateY(-3px)}
-body.fx-app .nav button.active{background:var(--fx-grad)!important;color:#fff!important;gap:8px;box-shadow:0 8px 22px -10px rgba(15,118,110,.9)}
-body.fx-app .nav button.active .fx-lbl{max-width:180px;opacity:1}
-body.fx-app .nav button:not(.active)::after{content:attr(data-fx-label);position:absolute;bottom:58px;left:50%;transform:translate(-50%,6px);background:#173233;color:#fff;font-size:12.5px;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
-body.fx-app .nav button:not(.active):hover::after{opacity:1;transform:translate(-50%,0)}
+/* أزرار الأقسام مقسّمة: تبويبات أعلى + أيقونات يمين + شريط أسفل. الأزرار الأصلية مخفية ومربوطة بالنسخ */
+body.fx-app .nav{display:none!important}
+.fx-split-top,.fx-split-side,.fx-split-bottom{display:none}
+body.fx-app .fx-split-top:not([hidden]),body.fx-app .fx-split-side:not([hidden]),body.fx-app .fx-split-bottom:not([hidden]){display:flex}
+.fx-p{font:inherit;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;position:relative;transition:background .3s,color .3s,transform .2s,box-shadow .3s}
+.fx-p .fx-ic{flex:none}
+.fx-p:focus-visible{outline:2px solid #0f766e;outline-offset:2px}
+/* أعلى: داخل الشريط العلوي */
+body.fx-app header.top{gap:14px}
+.fx-split-top{margin-inline:auto;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 0 0 1px rgba(255,255,255,.18);max-width:min(860px,62vw);overflow-x:auto;scrollbar-width:none}
+.fx-split-top::-webkit-scrollbar{display:none}
+.fx-split-top .fx-p{flex:none;height:36px;padding:0 14px;border-radius:999px;background:transparent;color:rgba(255,255,255,.82);font-size:13.5px}
+.fx-split-top .fx-p:hover{background:rgba(255,255,255,.14);color:#fff}
+.fx-split-top .fx-p.active{background:#fff;color:#0f5f59;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)}
+/* يمين: عمود أيقونات زجاجي */
+.fx-split-side{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:40;flex-direction:column;gap:6px;padding:8px;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 18px 44px -16px rgba(15,70,80,.45);max-height:calc(100vh - 140px);overflow-y:auto;scrollbar-width:none}
+.fx-split-side .fx-p{width:44px;height:44px;border-radius:50%;background:transparent;color:#3d5f61}
+.fx-split-side .fx-p .fx-lbl{display:none}
+.fx-split-side .fx-p:hover{background:rgba(15,118,110,.1);color:#0f766e;transform:scale(1.06)}
+.fx-split-side .fx-p.active{background:var(--fx-grad);color:#fff;box-shadow:0 8px 20px -8px rgba(15,118,110,.9)}
+.fx-split-side .fx-p::after{content:attr(data-fx-label);position:absolute;right:calc(100% + 12px);top:50%;transform:translate(6px,-50%);background:#173233;color:#fff;font-size:12.5px;padding:5px 10px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.fx-split-side .fx-p:hover::after,.fx-split-side .fx-p:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+/* أسفل: شريط صغير عائم */
+.fx-split-bottom{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:40;gap:4px;padding:6px;border-radius:999px;background:rgba(255,255,255,.66);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.6),0 18px 44px -16px rgba(15,70,80,.45);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+.fx-split-bottom::-webkit-scrollbar{display:none}
+.fx-split-bottom .fx-p{flex:none;height:42px;padding:0 16px;border-radius:999px;background:transparent;color:#3d5f61;font-size:13.5px}
+.fx-split-bottom .fx-p:hover{background:rgba(15,118,110,.1);color:#0f766e}
+.fx-split-bottom .fx-p.active{background:var(--fx-grad);color:#fff;box-shadow:0 8px 20px -8px rgba(15,118,110,.9)}
+@media (min-width:761px){body.fx-app .wrap{padding-right:max(96px,22px)!important}}
 @media (max-width:760px){
-  body.fx-app .nav{bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:24px;padding:6px!important}
-  body.fx-app .nav button{flex-direction:column;justify-content:center;gap:3px!important;height:58px;min-width:66px;padding:0 8px!important;border-radius:18px!important}
-  body.fx-app .nav button .fx-lbl{max-width:none;opacity:1;font-size:10.5px}
-  body.fx-app .nav button::after{display:none}
-  body.fx-app .nav button:hover{transform:none}
+  body.fx-app header.top{flex-wrap:wrap;row-gap:10px}
+  .fx-split-top{order:3;width:100%;max-width:100%;margin:0;justify-content:flex-start}
+  .fx-split-top .fx-p{height:34px;padding:0 12px;font-size:13px}
+  .fx-split-bottom{bottom:calc(10px + env(safe-area-inset-bottom,0px));border-radius:22px;padding:5px}
+  .fx-split-bottom .fx-p{flex-direction:column;gap:3px;height:54px;min-width:64px;padding:0 8px;border-radius:16px;font-size:10.5px}
 }
-
 /* أزرار وحقول بلمسة ناعمة */
 body.fx-app .btn{transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .25s,box-shadow .25s!important}
 body.fx-app .btn:active{transform:scale(.96)}
