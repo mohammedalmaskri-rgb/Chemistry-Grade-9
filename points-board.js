@@ -13,17 +13,17 @@
     '.pb-core b{font-size:34px;font-weight:600;font-variant-numeric:tabular-nums}' +
     '.pb-core small{font-size:13px;opacity:.8}' +
     '.pb-dots{position:absolute;inset:0;pointer-events:none}' +
-    '.pb-dots i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#67e3f7;box-shadow:0 0 10px #67e3f7;opacity:0}' +
+    '.pb-dots i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:rgb(var(--fx-a1));box-shadow:0 0 10px rgb(var(--fx-a1));opacity:0}' +
     '.pb-ring.gather .pb-dots i{animation:pbGather 1.1s cubic-bezier(.2,.8,.2,1) both}' +
     '@keyframes pbGather{0%{opacity:0;transform:rotate(var(--a)) translateY(-120px) scale(.6)}35%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(0) scale(.2)}}' +
     '.pb-side{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:560px}' +
     '.pb-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}' +
     '.pb-head h3{margin:0;font-size:18px}' +
-    '.pb-rank{font-size:14px;padding:5px 12px;border-radius:999px;background:rgba(103,227,247,.14);white-space:nowrap}' +
+    '.pb-rank{font-size:14px;padding:5px 12px;border-radius:999px;background:rgba(var(--fx-a1),.14);white-space:nowrap}' +
     '.pb-rank b{font-variant-numeric:tabular-nums}' +
     '.pb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}' +
     '.pb-list li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 10px;border-radius:14px;transition:background .25s}' +
-    '.pb-list li.me{background:linear-gradient(90deg,rgba(103,227,247,.2),rgba(169,156,255,.14));box-shadow:inset 0 0 0 1px rgba(103,227,247,.35)}' +
+    '.pb-list li.me{background:linear-gradient(90deg,rgba(var(--fx-a1),.2),rgba(var(--fx-a2),.14));box-shadow:inset 0 0 0 1px rgba(var(--fx-a1),.35)}' +
     '.pb-n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:13px;font-weight:600;background:rgba(127,140,170,.2);font-variant-numeric:tabular-nums}' +
     '.pb-list li.r1 .pb-n{background:linear-gradient(135deg,#ffe08a,#f5b83d);color:#3b2600}' +
     '.pb-list li.r2 .pb-n{background:linear-gradient(135deg,#eef2f7,#b8c2d0);color:#1d2430}' +
@@ -53,7 +53,7 @@
     card.setAttribute('aria-label', 'نقاطي وترتيبي في الشعبة');
     var dots = '';
     for (var i = 0; i < 10; i++) dots += '<i style="--a:' + (i * 36) + 'deg;animation-delay:' + (i * 0.05) + 's"></i>';
-    card.innerHTML = '<div class="pb-ring" role="img"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="pbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e3f7"/><stop offset="1" stop-color="#a99cff"/></linearGradient></defs>' +
+    card.innerHTML = '<div class="pb-ring" role="img"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="pbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:rgb(var(--fx-a1,103,227,247))"/><stop offset="1" style="stop-color:rgb(var(--fx-a2,169,156,255))"/></linearGradient></defs>' +
       '<circle class="bg" cx="75" cy="75" r="' + R + '"/><circle class="glow" cx="75" cy="75" r="' + R + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/><circle class="fg" cx="75" cy="75" r="' + R + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg>' +
       '<div class="pb-dots">' + dots + '</div><div class="pb-core"><b class="pb-val">0</b><small>نقطة</small></div></div>' +
       '<div class="pb-side"><div class="pb-head"><h3>أفضل 5 في الشعبة</h3><span class="pb-rank"></span></div><ol class="pb-list"></ol></div>';
