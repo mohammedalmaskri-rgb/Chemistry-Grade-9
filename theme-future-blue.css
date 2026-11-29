@@ -1,0 +1,129 @@
+/* مولّد تلقائيًا: ألوان المنصة الفيروزية → أزرق صفحة الدخول (الوضع الفاتح فقط) */
+:where(html:not(.fx-dark)) :where(body.fx-app) .top{background:linear-gradient(110deg,#0c3f79,#134277)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .card{border:1px solid #d9e2ec!important;box-shadow:0 14px 36px rgba(12,63,121,0.07)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .tab{background:#e8eef4!important;color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .tab.active{background:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .field input,:where(html:not(.fx-dark)) :where(body.fx-app) .field textarea,:where(html:not(.fx-dark)) :where(body.fx-app) .field select{border:1px solid #cfd8e2!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .primary{background:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .secondary{background:#e8eef4!important;color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .stat{background:linear-gradient(145deg,#fff,#f3f7fb)!important;border:1px solid #dce5ef!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .stat b{color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .nav button{border:1px solid #c9d5e2!important;color:#233a55!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .nav button.active{background:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .item{border:1px solid #dee5ec!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .badge{background:#e8eef4!important;color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-progress{background:linear-gradient(120deg,#f0f6fd,#eff6ff)!important;border:1px solid #c8d8ea!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .class-card{border:1px solid #d9e2ec!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .atom .nucleus{background:radial-gradient(circle at 35% 35%,#fff 0 12%,#5a9fed 13% 34%,#0c3f79 35% 100%)!important;box-shadow:0 0 0 7px rgba(12,63,121,0.08),0 0 24px rgba(12,63,121,0.21)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .atom .orbit{border:1px solid rgba(12,63,121,0.22)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .atom .orbit .electron{background:#0c3f79!important;box-shadow:0 0 0 4px rgba(12,63,121,0.09),0 0 12px rgba(12,63,121,0.40)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) th,:where(html:not(.fx-dark)) :where(body.fx-app) td{border-bottom:1px solid #e5eaef!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) th{background:#edf2f8!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .link{color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .media-img{border:1px solid #dce3eb!important;background:#f8f9fb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .preview{border:1px solid #dce3eb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .iframe-bar{background:#f3f6fa!important;border-bottom:1px solid #dce3eb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .material-card{border:1px solid #d6e0ec!important;background:linear-gradient(145deg,#fff,#f7f9fc)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .material-card.summary{border-right:5px solid #0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .visit-box{background:#f0f6fd!important;border:1px solid #cedceb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .visit-box b{color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .file-chip{background:#eef2f7!important;color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-empty{background:#f8f9fb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .eng-table th,:where(html:not(.fx-dark)) :where(body.fx-app) .eng-table td{border-bottom:1px solid #e5eaef!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lessons-hero{background:linear-gradient(135deg,#05274e,#0c3f79 58%,#134277)!important;box-shadow:0 18px 45px rgba(12,63,121,0.21)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .progress-fill{background:linear-gradient(90deg,#97c4f8,#fff)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-timeline:before{background:linear-gradient(#0c3f79,#cedae8)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-card-pro{border:1px solid #d9e2ec!important;background:linear-gradient(145deg,#fff,#f8fafc)!important;box-shadow:0 10px 28px rgba(12,63,121,0.05)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-card-pro:hover{box-shadow:0 16px 34px rgba(12,63,121,0.09)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-card-pro:before{background:#9bb2cc!important;box-shadow:0 0 0 2px #9bb2cc!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-card-pro.current{border-color:#5a9fed!important;background:linear-gradient(145deg,#eff6fd,#fff)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-card-pro.current:before{background:#0c3f79!important;box-shadow:0 0 0 2px #0c3f79,0 0 0 7px #cbe2fc!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .tool-chip{background:#edf2f7!important;color:#0c3f79!important;border:1px solid #d4dfec!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-detail{background:#f7f9fb!important;border:1px solid #e3e9f0!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-detail b{color:#16314f!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .teacher-lesson-builder{background:linear-gradient(135deg,#f0f6fd,#eff6ff)!important;border:1px solid #ccdaea!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-admin-preview{border:1px dashed #9bb2cc!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .quick-stat{background:#eef3f8!important;color:#16385e!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .student-profile-card{background:linear-gradient(135deg,#fffaf0 0%,#edf3f9 48%,#eef5ff 100%)!important;border:1px solid #cedbe9!important;box-shadow:0 18px 38px rgba(12,63,121,0.09)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .student-profile-card:before{color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .student-profile-card:after{background:radial-gradient(circle,rgba(90,159,237,0.20) 0 28%,transparent 29% 100%)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .student-profile-card h2{color:#112741!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .student-profile-card .muted{color:#546375!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .profile-kicker{border:1px solid #d5e0ec!important;color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .profile-points{border:1px solid #d9e2ec!important;color:#16314f!important;box-shadow:0 6px 18px rgba(12,63,121,0.06)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-progress{background:linear-gradient(135deg,#0c3f79 0%,#0c407b 48%,#134277 100%)!important;box-shadow:0 18px 38px rgba(13,60,114,0.25)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .lesson-progress .muted{color:#e6f2ff!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-builder{background:linear-gradient(135deg,#f0f6fd,#f8fbff)!important;border:1px solid #cedbe9!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-type-editor{border:1px solid #d6e0ec!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-option-row input[type="text"],:where(html:not(.fx-dark)) :where(body.fx-app) .qb-match-row input{border:1px solid #cfd8e2!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-letter{background:#e8eef4!important;color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-student-answer{background:#f8f9fb!important;border:1px solid #dce3eb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-choice{border:1px solid #dce3eb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-choice:hover{border-color:#9bb2cc!important;background:#fbfdff!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-match-student select{border:1px solid #cfd8e2!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-divider{border-top:1px solid #e2e8ef!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .rg-stats div{background:#f0f6fd!important;border:1px solid #ccdcef!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .rg-stats b{color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .rg-card details{border:1px solid #dee5ec!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .rg-card select{border:1px solid #cfd8e2!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .site-links a{color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .fi-icon{color:#1660b4!important;background:#e2eefb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .gradebook-total{background:#f2f5f8!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .gradebook-table thead tr:first-child th{background:#eef2f7!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .gradebook-table thead tr:nth-child(2) th{background:#f8f9fb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .science-bg{background-image:linear-gradient(rgba(247,249,252,0.26),rgba(244,247,250,0.32)),
+    url("science-world-bg.jpg?v=20261030")!important}
+@media (max-width:700px){:where(html:not(.fx-dark)) :where(body.fx-app) .science-bg{background-image:linear-gradient(rgba(248,250,252,0.34),rgba(246,248,251,0.40)),
+      url("science-world-bg-phone.jpg?v=20261030")!important}}
+:where(html:not(.fx-dark)) :where(body.fx-app) .sp-item{border:1px solid #dbe1e8!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .sp-rules{background:#f3f6fa!important;border:1px solid #ced9e6!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .sp-grade{background:#eef1f5!important;border:1px solid #d5dce4!important;color:#213245!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .tp-bar{background:#e8ebee!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .tp-bar i{background:#2c63a1!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .misc-fix{background:#f3f6fa!important;border:1px solid #ced9e6!important;color:#213245!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .rec-card{background:#f3f6fa!important;border:1px solid #ced9e6!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .rec-item{border:1px solid #d5dce4!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .sp-seq{color:#546375!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .sp-cls{color:#546375!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .sp-reasons{color:#283748!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .sp-score{background:#f1f3f6!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .sp-score small{color:#546375!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-unit-card{border:1px solid #cedbe9!important;background:linear-gradient(135deg,#f7fbff,#eef7ff)!important;box-shadow:0 12px 30px rgba(12,63,121,0.07)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-unit-title{color:#122e4f!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-lesson-card{border:1px solid #d8e0e9!important;box-shadow:0 7px 20px rgba(12,63,121,0.04)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-lesson-card:hover{border-color:#84a8d1!important;box-shadow:0 12px 28px rgba(12,63,121,0.09)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-lesson-name{color:#162a40!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-challenge-overlay{background:radial-gradient(circle at 80% 10%,#153861 0,#102b39 35%,#08141d 100%)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-challenge-progress{color:#c8dbf0!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-progress-fill-dark{background:linear-gradient(90deg,#5a9fed,#60a5fa)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-question-card{background:linear-gradient(145deg,#0f243c,#0d2230)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-q-kicker{color:#9cc0ea!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-q-text{color:#e4effc!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-answer-option:hover{border-color:rgba(90,159,237,0.47)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-answer-option.selected{background:rgba(12,63,121,0.40)!important;border-color:#5a9fed!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-answer-option input{accent-color:#5a9fed!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-match-row-dark select{color:#162434!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-submit-dark{background:linear-gradient(90deg,#1060bc,#0974ee)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-exit{color:#d7e4f3!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-result-card{background:linear-gradient(145deg,#0f243c,#0d2230)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-result-score{color:#5a9fed!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-result-sub{color:#c8dbf0!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-result-note{color:#a8b9cd!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .qb-result-btn{color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .teacher-bank-lesson-filter{border:1px solid #cedbe9!important;background:linear-gradient(135deg,#f0f6fd,#f8fbff)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .teacher-bank-lesson-filter select{border:1px solid #cfd8e2!important;color:#162434!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) #popupRoot .student-subject-picker .btn.primary{background:#0c3f79!important;border-color:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .rg-tile.on{box-shadow:0 0 0 2px rgba(12,63,121,0.12)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .rg-badge{background:#eef2f6!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .video-card{border:1px solid #d6e0ec!important;background:linear-gradient(145deg,#fff,#f7f9fc)!important;box-shadow:0 8px 24px rgba(12,63,121,0.05)!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .video-placeholder{background:#f8f9fb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) .video-admin-form{background:linear-gradient(135deg,#f0f6fd,#eff6ff)!important;border:1px solid #ccdaea!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background:#0f766e"],:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background: #0f766e"]{background:#0c3f79!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background:#dfe7ea"],:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background: #dfe7ea"]{background:#dfe4ea!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background:#eef6f5"],:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background: #eef6f5"]{background:#eef2f6!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background:#f7fbfa"],:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background: #f7fbfa"]{background:#f7f9fb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background:#f8fbfb"],:where(html:not(.fx-dark)) :where(body.fx-app) [style*="background: #f8fbfb"]{background:#f8f9fb!important}
+:where(html:not(.fx-dark)) :where(body.fx-app) [style*="color:#0f766e"],:where(html:not(.fx-dark)) :where(body.fx-app) [style*="color: #0f766e"]{color:#0c3f79!important}
+/* خلفية المنصة بالأزرق بدل الأخضر (الوضع الفاتح) */
+html:not(.fx-dark) body.fx-app{background:linear-gradient(135deg,#f5f9ff,#e8f1fd)!important}
+html:not(.fx-dark) body.fx-app .science-bg{filter:hue-rotate(38deg) saturate(1.05)}

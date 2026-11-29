@@ -53,7 +53,7 @@
     card.setAttribute('aria-label', 'نقاطي وترتيبي في الشعبة');
     var dots = '';
     for (var i = 0; i < 10; i++) dots += '<i style="--a:' + (i * 36) + 'deg;animation-delay:' + (i * 0.05) + 's"></i>';
-    card.innerHTML = '<div class="pb-ring" role="img"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="pbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:rgb(var(--fx-a1,103,227,247))"/><stop offset="1" style="stop-color:rgb(var(--fx-a2,169,156,255))"/></linearGradient></defs>' +
+    card.innerHTML = '<div class="pb-ring" role="img"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="pbGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:rgb(var(--fx-a1,9,139,245))"/><stop offset="1" style="stop-color:rgb(var(--fx-a2,34,184,230))"/></linearGradient></defs>' +
       '<circle class="bg" cx="75" cy="75" r="' + R + '"/><circle class="glow" cx="75" cy="75" r="' + R + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/><circle class="fg" cx="75" cy="75" r="' + R + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg>' +
       '<div class="pb-dots">' + dots + '</div><div class="pb-core"><b class="pb-val">0</b><small>نقطة</small></div></div>' +
       '<div class="pb-side"><div class="pb-head"><h3>أفضل 5 في الشعبة</h3><span class="pb-rank"></span></div><ol class="pb-list"></ol></div>';
