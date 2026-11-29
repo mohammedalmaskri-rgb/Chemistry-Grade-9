@@ -90,9 +90,11 @@
   // الأزرار الأصلية تبقى في مكانها (مخفية) لأن منطق المنصة يعتمد عليها؛ هنا نعرض نسخًا مرتبطة بها.
   var GROUPS = {
     student: { top: ['s-lessons', 's-study', 's-bank', 's-mt-videos', 's-videos', 's-lab'], side: ['s-homework', 's-grades', 's-tests', 's-files', 's-games'], bottom: ['s-ann', 's-ask'] },
-    teacher: { top: ['t-progress', 't-lessons', 't-study', 't-bank', 't-content', 't-experiments', 't-mt-videos', 't-videos', 't-games'], side: ['t-grades', 't-gradebook', 't-points', 't-students', 't-logins', 't-behavior', 't-support', 't-topics', 't-misc'], bottom: ['t-ann', 't-questions', 't-recovery', 't-account'] },
+    teacher: { top: ['t-progress', 't-lessons', 't-study', 't-bank', 't-content', 't-experiments', 't-mt-videos', 't-videos', 't-games'], side: ['t-gradebook', 't-points', 't-students', 't-logins', 't-behavior', 't-support', 't-topics', 't-misc'], bottom: ['t-ann', 't-questions', 't-recovery', 't-account'] },
     admin: { top: ['a-overview', 'a-students', 'a-grades', 'a-teachers'], side: ['a-behavior'], bottom: ['a-account'] }
   };
+  // أقسام مخفية بطلب المعلم (الكود باقٍ، فقط الزر لا يظهر). «الدرجات» يغني عنها «سجل الدرجات».
+  var HIDDEN_SECS = ['t-grades'];
   var VIEWS = [['studentView', 'studentNav', 'student'], ['teacherView', 'teacherNav', 'teacher'], ['adminView', 'adminNav', 'admin']];
   var mobileMq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : { matches: false };
   var lastSig = '';
@@ -112,7 +114,7 @@
     if (!cur) { top.hidden = side.hidden = bottom.hidden = true; lastSig = ''; return; }
     var nav = document.getElementById(cur[1]);
     var btns = nav ? [].slice.call(nav.querySelectorAll('button[data-sec]')) : [];
-    var visible = btns.filter(function (b) { return b.style.display !== 'none' && !b.hidden && !b.classList.contains('hide'); });
+    var visible = btns.filter(function (b) { return HIDDEN_SECS.indexOf(b.dataset.sec) === -1 && b.style.display !== 'none' && !b.hidden && !b.classList.contains('hide'); });
     var g = GROUPS[cur[2]], mobile = mobileMq.matches;
     var sig = cur[2] + '|' + mobile + '|' + visible.map(function (b) { return b.dataset.sec + ':' + (b.getAttribute('data-fx-label') || b.textContent.trim()) + ':' + b.classList.contains('active'); }).join(',');
     if (sig === lastSig) return;
