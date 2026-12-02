@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://axcfgpfcdrwnsryihulg.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"/>
+<meta name="referrer" content="no-referrer"/>
+<title>بيانات حساب منصة نور | أولياء الأمور</title>
+<meta name="description" content="صفحة أولياء الأمور لمعرفة اسم المستخدم وكلمة المرور والبريد الإلكتروني لحساب الطالب في منصة نور."/>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="theme-color" content="#0b2447"/>
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/pages.css?v=20261030">
+<link rel="stylesheet" href="/parents/noor.css?v=20261202">
+<script src="/parents/noor.js?v=20261202" defer></script>
+</head>
+<body>
+<header class="site-head"><div class="in">
+<a class="brand" href="/"><img src="/favicon-192.png" alt="" width="40" height="40">منصة روافد العلوم</a>
+</div></header>
+<div class="hero"><div class="in">
+<h1>بيانات حساب منصة نور</h1>
+<p>أدخل الرقم المدني للطالب لتظهر لك بيانات الدخول إلى حسابه في منصة نور.</p>
+</div></div>
+<main class="noor">
+<form id="noor-form" class="noor-card" novalidate autocomplete="off">
+  <label for="civil">الرقم المدني للطالب</label>
+  <input id="civil" name="civil" type="text" inputmode="numeric" maxlength="20" autocomplete="off" spellcheck="false" placeholder="مثال: 12345678" required>
+  <button id="go" type="submit">عرض البيانات</button>
+  <p id="msg" class="msg" role="status" aria-live="polite"></p>
+</form>
+
+<section id="result" class="noor-card result" hidden aria-live="polite">
+  <h2 id="r-name"></h2>
+  <p id="r-class" class="sub"></p>
+  <dl>
+    <div class="row"><dt>اسم المستخدم</dt><dd><code id="r-user" dir="ltr"></code><button type="button" class="copy" data-copy="r-user">نسخ</button></dd></div>
+    <div class="row"><dt>كلمة المرور</dt><dd><code id="r-pass" dir="ltr"></code><button type="button" class="ghost" id="toggle">إظهار</button><button type="button" class="copy" data-copy="r-pass">نسخ</button></dd></div>
+    <div class="row" id="email-row"><dt>البريد الإلكتروني</dt><dd><code id="r-email" dir="ltr"></code><button type="button" class="copy" data-copy="r-email">نسخ</button></dd></div>
+  </dl>
+  <button type="button" id="clear" class="ghost wide">مسح البيانات من الشاشة</button>
+</section>
+
+<section class="note">
+  <h2>تنبيه</h2>
+  <ul class="plain">
+    <li>هذه البيانات خاصة بالطالب، فلا تشاركها مع أحد.</li>
+    <li>إن لم تظهر البيانات أو كانت غير صحيحة، تواصل مع إدارة المدرسة.</li>
+  </ul>
+</section>
+</main>
+<footer class="site-foot"><div class="in">
+<div>© منصة روافد العلوم — مدرسة الشيخ سعيد بن حمد الحارثي للبنين · سلطنة عمان</div>
+</div></footer>
+</body>
+</html>

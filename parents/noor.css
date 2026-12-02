@@ -1,0 +1,25 @@
+/* صفحة أولياء الأمور: بيانات حساب منصة نور */
+main.noor{max-width:560px}
+.noor-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:0 0 20px}
+.noor-card label{display:block;font-weight:800;margin:0 0 8px}
+#civil{width:100%;font:inherit;font-size:20px;letter-spacing:1px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);direction:ltr;text-align:center}
+#civil:focus{outline:none;border-color:var(--teal)}
+.noor button{font:inherit;font-weight:800;cursor:pointer;border-radius:10px;border:0}
+#go{display:block;width:100%;margin-top:12px;background:var(--accent);color:#fff;padding:12px;font-size:17px}
+#go:hover{background:#0a78d6}
+#go:disabled{opacity:.6;cursor:wait}
+.msg{margin:10px 0 0;min-height:1.5em;font-size:15px}
+.msg.err{color:#b42318}
+.result h2{margin:0}
+.result .sub{margin:0 0 12px;color:var(--muted)}
+.result dl{margin:0}
+.result .row{border-top:1px solid var(--line);padding:12px 0}
+.result dt{font-size:14px;color:var(--muted);margin-bottom:4px}
+.result dd{margin:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.result code{flex:1 1 180px;min-width:0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;text-align:left}
+.copy{background:var(--teal);color:#fff;padding:8px 14px}
+.copy:hover{background:var(--teal-d)}
+.ghost{background:transparent;color:var(--teal-d);border:1px solid var(--line)!important;padding:8px 12px}
+.ghost.wide{display:block;width:100%;margin-top:14px}
+.note{color:var(--muted)}
+.note h2{font-size:18px}
